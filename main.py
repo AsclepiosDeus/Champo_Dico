@@ -3,14 +3,14 @@
 # License: MIT
 # Copyright © 2026 Anthime Boidin
 
-bibliotheque: dict = {
+bibliotheque: dict[str, list[str]] = {
         "GTA Non-Stop-Pop FM": [
             "Scandalous (Stargate Radio Mix)",
             "Gimme More",
             "Glamourus",
             "Only Girl (In The World)",
             "With Every Heartbeat",
-            "Don't Wana Fall in Love"
+            "Don't Wana Fall in Love",
             "Music Sounds Better With You Stardust (Radio Edit)"
             ],
 
@@ -45,6 +45,26 @@ bibliotheque: dict = {
             "One Right Now"
             ]
         }
+
+
+
+def creer_playlist(biblio: dict[str, list[str]], nom_playlist: str) -> None:
+    """Crée une nouvelle playlist.
+
+    Ajoute une nouvelle clé associée à une liste vide uniquement si le nom
+    n'existe pas déjà.
+
+    Args:
+        biblio: La bibliothèque dans laquelle la nouvelle playlist sera écrite.
+        nom_playlist: Le nom de la nouvelle playlist.
+
+    Returns:
+        Rien. Modifie directement la bibliothèque concernée.
+    """
+
+    if not nom_playlist in biblio:
+        biblio[nom_playlist] = []
+
 
 
 def main():
