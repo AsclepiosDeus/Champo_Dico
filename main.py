@@ -145,17 +145,17 @@ def rechercher_musique(biblio: dict[str, list[str]], titre: str) -> list[str]:
     """
     playlists_concernees: list[str] = []
 
-    for playlist_name, playlist_data in biblio.items():
-        if titre in playlist_data and playlist_name not in playlists_concernees:
-            playlists_concernees.append(playlist_name)
+    for nom_playlist, playlist_data in biblio.items():
+        if titre in playlist_data and nom_playlist not in playlists_concernees:
+            playlists_concernees.append(nom_playlist)
 
     return playlists_concernees
 
 
 def afficher_bibliotheque(biblio: dict[str, list[str]]) -> None:
-    """Affiche chaques morceaux dans leur playlist.
+    """Affiche chaque morceaux dans sa playlist.
 
-    Parcourt le dictionnaire avec et affiche chaque playlist suivie de ses
+    Parcourt le dictionnaire et affiche chaque playlist suivie de ses
       morceaux sous forme de liste à puces.
 
     Args:
