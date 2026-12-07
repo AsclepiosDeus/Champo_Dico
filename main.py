@@ -65,9 +65,9 @@ def creer_playlist(biblio: dict[str, list[str]], nom_playlist: str) -> None:
 
 
 def ajouter_musique(
-        biblio: dict[str, list[str]],
-        nom_playlist: str,
-        titre: str
+    biblio: dict[str, list[str]],
+    nom_playlist: str,
+    titre: str
 ) -> None:
     """Ajoute une nouvelle musique dans une playlist donnée.
 
@@ -102,9 +102,9 @@ def ajouter_musique(
 
 
 def supprimer_musique(
-        biblio: dict[str, list[str]],
-        nom_playlist: str,
-        titre: str
+    biblio: dict[str, list[str]],
+    nom_playlist: str,
+    titre: str
 ) -> None:
     """Supprime une musique d'une playlist donnée.
 
