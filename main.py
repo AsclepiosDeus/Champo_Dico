@@ -61,14 +61,50 @@ def creer_playlist(biblio: dict[str, list[str]], nom_playlist: str) -> None:
     Returns:
         Rien. Modifie directement la bibliothèque concernée.
     """
-
-    if not nom_playlist in biblio:
+    if nom_playlist not in biblio:
         biblio[nom_playlist] = []
 
+
+def ajouter_musique(
+        biblio: dict[str, list[str]],
+        nom_playlist: str,
+        titre: str
+) -> None:
+    """Ajoute une nouvelle musique dans une playlist donnée.
+
+    Ajoute le titre à la liste correspondante. La fonction vérifie que la
+    playlist existe et que la musique n'y est pas déjà présente avant de
+    l'ajouter.
+
+    Args:
+        biblio: La bibliothèque dans laquelle la playlist et la musique seront
+          écrits.
+        nom_playlist: Le nom de la playlist dans laquelle le titre sera rajouté.
+        titre: Le nom du titre qui sera rajouté dans la playlist.
+
+    Returns:
+        Rien. Modifie directement la bibliothèque concernée.
+
+    Raises:
+        KeyError: Si la playlist n'existe pas dans la bibliothèque.
+        ValueError: Si le titre existe déjà dans la playlist.
+    """
+    if nom_playlist not in biblio:
+        raise KeyError(
+            f"La playlist {nom_playlist!r} n'existe pas."
+        )
+    if titre in biblio[nom_playlist]:
+        raise ValueError(
+            f"Le titre {titre!r} existe déjà dans la playlist "
+            f"{nom_playlist!r}."
+        )
+
+    biblio[nom_playlist].append(titre)
 
 
 def main():
     pass
+
 
 if __name__ == "__main__":
     main()
