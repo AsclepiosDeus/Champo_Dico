@@ -123,6 +123,32 @@ def supprimer_musique(
     biblio[nom_playlist].remove(titre)
 
 
+def rechercher_musique(biblio: dict[str, list[str]], titre: str) -> list[str]:
+    """Recherche toute les occuration d'un titre.
+
+    Parcourt toutes les playlists et renvoie la liste des noms de playlists
+    dans lesquelles ce titre apparaît. Si le titre n'est nulle part, elle
+    renvoie une liste vide.
+
+    Args:
+        biblio: La bibliothèque dans laquelle toutes les informations sont
+          stockées.
+        titre: Le nom du titre qui est cherché.
+
+    Returns:
+        Une liste de strings contenants le nom de toutes les playlists dans
+          lequelles un titre est présent, ou une liste vide, si il n'est nulle
+          part
+    """
+    playlistsConcernées: list[str] = []
+
+    for playlist_name, playlist_data in biblio.items():
+        if titre in playlist_data and playlist_name not in playlistsConcernées:
+            playlistsConcernées.append(playlist_name)
+
+    return playlistsConcernées
+
+
 def main():
     pass
 
