@@ -101,9 +101,30 @@ def ajouter_musique(
     biblio[nom_playlist].append(titre)
 
 
+def supprimer_musique(
+        biblio: dict[str, list[str]],
+        nom_playlist: str,
+        titre: str
+) -> None:
+    """Supprime une musique d'une playlist donnée.
+
+    Supprime le titre dans la liste correspondante.
+
+    Args:
+        biblio: La bibliothèque dans laquelle la playlist et la musique sont
+          écrits.
+        nom_playlist: Le nom de la playlist dans laquelle le titre sera
+          supprimé.
+        titre: Le nom du titre qui sera supprimé dans la playlist.
+
+    Returns:
+        Rien. Modifie directement la bibliothèque concernée.
+    """
+    biblio[nom_playlist].remove(titre)
+
+
 def main():
     pass
-
 
 if __name__ == "__main__":
     main()
