@@ -140,17 +140,16 @@ def rechercher_musique(biblio: dict[str, list[str]], titre: str) -> list[str]:
         titre: Le nom du titre qui est cherché.
 
     Returns:
-        Une liste de strings contenants le nom de toutes les playlists dans
-          lequelles un titre est présent, ou une liste vide, si il n'est nulle
-          part
+        Une liste contenants le nom de toutes les playlists dans lequelles un
+        titre est présent, ou une liste vide, si il ne l'est nulle part.
     """
-    playlistsConcernées: list[str] = []
+    playlists_concernees: list[str] = []
 
     for playlist_name, playlist_data in biblio.items():
-        if titre in playlist_data and playlist_name not in playlistsConcernées:
-            playlistsConcernées.append(playlist_name)
+        if titre in playlist_data and playlist_name not in playlists_concernees:
+            playlists_concernees.append(playlist_name)
 
-    return playlistsConcernées
+    return playlists_concernees
 
 
 def main():
