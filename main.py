@@ -152,6 +152,26 @@ def rechercher_musique(biblio: dict[str, list[str]], titre: str) -> list[str]:
     return playlists_concernees
 
 
+def afficher_bibliotheque(biblio: dict[str, list[str]]) -> None:
+    """Affiche chaques morceaux dans leur playlist.
+
+    Parcourt le dictionnaire avec et affiche chaque playlist suivie de ses
+      morceaux sous forme de liste à puces.
+
+    Args:
+        biblio: La bibliothèque dans laquelle toutes les informations sont
+          stockées.
+
+    Returns:
+        Rien. Les informations sont directement affichées.
+    """
+    for playlist_name, playlist_data in biblio.items():
+        print(f"Playlist : {playlist_name} ({len(playlist_data)} titres)")
+        for titre in playlist_data:
+            print(f"  - {titre}")
+        print()
+
+
 def main():
     pass
 
