@@ -6,6 +6,7 @@
 bibliotheque: dict[str, list[str]] = {
     "GTA Non-Stop-Pop FM": [
         "Scandalous (Stargate Radio Mix)",
+        "Dai Dai",
         "Gimme More",
         "Glamourus",
         "Only Girl (In The World)",
@@ -18,6 +19,7 @@ bibliotheque: dict[str, list[str]] = {
         "Un monde à l'autre",
         "Dai Dai",
         "What You Want",
+        "Enemy (from the series Arcane League of Legends)",
         "Stateside + Zara Larsson",
         "M.I.A (VALORANT Game Changers Version)",
         "melodrama",
@@ -37,10 +39,12 @@ bibliotheque: dict[str, list[str]] = {
     "Favorite Tracks": [
         "Midnight City",
         "Fights",
+        "Dai Dai",
         "Basement Jazz",
         "Love You Better",
         "Halland",
         "Baba Yetu (Civilization IV)",
+        "Wrecked",
         "Valse di Fantastica",
         "One Right Now",
     ],
