@@ -172,6 +172,32 @@ def afficher_bibliotheque(biblio: dict[str, list[str]]) -> None:
         print()
 
 
+def nombre_total_titre(biblio: dict[str, list[str]]) -> int:
+    """Renvoie le nombre de morceaux dans la bibliothéque.
+
+    Calcule et renvoie le nombre total de morceaux enregistrés dans toute la
+      bibliothèque.
+
+    Args:
+        biblio: La bibliothèque dans laquelle toutes les musiques sont
+          stockées.
+
+    Returns:
+        Le nombre total de morceaux différents enregistré dans toute la
+        bibliothéque
+    """
+    titre_scanné: list[str] = list()
+    total_titre: int = 0
+
+    for playlist_name, playlist_data in biblio.items():
+        for titre in playlist_data:
+            if titre not in titre_scanné:
+                total_titre += 1
+                titre_scanné.append(titre)
+
+    return total_titre
+
+
 def main():
     pass
 
