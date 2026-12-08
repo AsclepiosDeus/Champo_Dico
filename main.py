@@ -3,7 +3,7 @@
 # License: MIT
 # Copyright © 2026 Anthime Boidin
 
-import random as random
+import random
 
 
 bibliotheque: dict[str, list[str]] = {
@@ -131,7 +131,7 @@ def supprimer_musique(
 
 
 def rechercher_musique(biblio: dict[str, list[str]], titre: str) -> list[str]:
-    """Recherche toute les occuration d'un titre.
+    """Recherche toute les occurrances d'un titre.
 
     Parcourt toutes les playlists et renvoie la liste des noms de playlists
     dans lesquelles ce titre apparaît. Si le titre n'est nulle part, elle
@@ -143,23 +143,23 @@ def rechercher_musique(biblio: dict[str, list[str]], titre: str) -> list[str]:
         titre: Le nom du titre qui est cherché.
 
     Returns:
-        Une liste contenants le nom de toutes les playlists dans lequelles un
-        titre est présent, ou une liste vide, si il ne l'est nulle part.
+        Une liste contenant le nom de toutes les playlists dans lesquelles un
+        titre est présent, ou une liste vide, s'il ne l'est nulle part.
     """
     playlists_concernees: list[str] = []
 
-    for nom_playlist, playlist_data in biblio.items():
-        if titre in playlist_data and nom_playlist not in playlists_concernees:
+    for nom_playlist, titres in biblio.items():
+        if titre in titres and nom_playlist not in playlists_concernees:
             playlists_concernees.append(nom_playlist)
 
     return playlists_concernees
 
 
 def afficher_bibliotheque(biblio: dict[str, list[str]]) -> None:
-    """Affiche chaque morceaux dans sa playlist.
+    """Affiche chaque morceau dans sa playlist.
 
     Parcourt le dictionnaire et affiche chaque playlist suivie de ses
-      morceaux sous forme de liste à puces.
+    morceaux sous forme de liste à puces.
 
     Args:
         biblio: La bibliothèque dans laquelle toutes les informations sont
@@ -168,15 +168,15 @@ def afficher_bibliotheque(biblio: dict[str, list[str]]) -> None:
     Returns:
         Rien. Les informations sont directement affichées.
     """
-    for playlist_name, playlist_data in biblio.items():
-        print(f"Playlist : {playlist_name} ({len(playlist_data)} titres)")
-        for titre in playlist_data:
+    for nom_playlist, titres in biblio.items():
+        print(f"Playlist : {nom_playlist} ({len(titres)} titres)")
+        for titre in titres:
             print(f"  - {titre}")
         print()
 
 
-def nombre_total_titre(biblio: dict[str, list[str]]) -> int:
-    """Renvoie le nombre de morceaux dans la bibliothéque.
+def nombre_total_titres(biblio: dict[str, list[str]]) -> int:
+    """Renvoie le nombre de morceaux dans la bibliothèque.
 
     Calcule et renvoie le nombre total de morceaux enregistrés dans toute la
       bibliothèque.
@@ -186,26 +186,23 @@ def nombre_total_titre(biblio: dict[str, list[str]]) -> int:
           stockées.
 
     Returns:
-        Le nombre total de morceaux différents enregistré dans toute la
-        bibliothéque
+        Le nombre total de morceaux différents enregistrés dans toute la
+        bibliothèque
     """
-    titre_scanné: list[str] = list()
-    total_titre: int = 0
+    titres_scanne: list[str] = list()
+    total_titres: int = 0
 
-    for playlist_name, playlist_data in biblio.items():
-        for titre in playlist_data:
-            if titre not in titre_scanné:
-                total_titre += 1
-                titre_scanné.append(titre)
+    for nom_playlist, titres in biblio.values():
+        for titre in titres:
+            if titre not in titres_scanne:
+                total_titres += 1
+                titres_scanne.append(titre)
 
-    return total_titre
+    return total_titres
 
 
 def playlist_max(biblio: dict[str, list[str]]) -> str:
-    """Renvoie le nom de la playlist contenants le plus de morceaux.
-
-    Renvoie le nom de la playlist contenant le plus grand nombre de morceaux. Il
-    n'est pas autorisé d’utiliser la fonction max() préenregistrée en Python.
+    """Renvoie le nom de la playlist contenant le plus de morceaux.
 
     Args:
         biblio: La bibliothèque dans laquelle toutes les musiques sont
@@ -218,51 +215,51 @@ def playlist_max(biblio: dict[str, list[str]]) -> str:
     nom_playlist_maximale: str = str()
     nombre_playlist_maximale: int = 0
 
-    for playlist_name, playlist_data in biblio.items():
+    for nom_playlist, titres in biblio.items():
         compteur_titre = 0
 
-        for titre in playlist_data:
+        for titre in titres:
             compteur_titre += 1
 
             if compteur_titre > nombre_playlist_maximale:
-                nom_playlist_maximale = playlist_name
+                nom_playlist_maximale = nom_playlist
                 nombre_playlist_maximale = compteur_titre
 
     return nom_playlist_maximale
 
 
-def generer_mix(biblio: dict[str, list[str]], nb_titre: int) -> list[str]:
+def generer_mix(biblio: dict[str, list[str]], nb_titres: int) -> list[str]:
     """Renvoie une liste contenant un nombre donné de morceaux.
 
     Crée et renvoie une nouvelle liste contenant nb_titres choisis au hasard
     parmi toutes les musiques de la bibliothèque.
 
     Args:
-        biblio: La bibliothéque dans laquelle toutes les musiques sont stockées.
-        nb_titre: Le nombre de titres voulus dans la nouvelle playlist.
+        biblio: La bibliothèque dans laquelle toutes les musiques sont stockées.
+        nb_titres: Le nombre de titres voulus dans la nouvelle playlist.
 
     Returns:
-        Une liste contenants les titres choisis aléatoirements.
+        Une liste contenant les titres choisis aléatoirements.
 
     Raises:
         ValueError: Si il n'y à pas suffisament de titres pour créer la
         playlist.
     """
-
-    if nombre_total_titre(biblio) < nb_titre:
+    if nombre_total_titres(biblio) < nb_titres:
         raise ValueError(
-                "Il n'y à pas suffisaments de titres dans la bibliothèque."
-                )
+            "Il n'y à pas assez de titres dans la bibliothèque."
+        )
 
     morceaux: list[str] = list()
     playlist_aleatoire: list[str] = list()
 
-    for playlist_name, playlist_data in biblio.items():
-        for titre in playlist_data:
-            if titre not in morceaux: morceaux.append(titre)
+    for nom_playlist, titres in biblio.values():
+        for titre in titres:
+            if titre not in morceaux:
+                morceaux.append(titre)
 
-    for _ in range(nb_titre):
-        random_number: int = random.randint(0, len(morceaux)-1)
+    for _ in range(nb_titres):
+        random_number: int = random.randint(0, len(morceaux) - 1)
         playlist_aleatoire.append(morceaux[random_number])
         morceaux.pop(random_number)
 
@@ -271,6 +268,7 @@ def generer_mix(biblio: dict[str, list[str]], nb_titre: int) -> list[str]:
 
 def main():
     pass
+
 
 if __name__ == "__main__":
     main()
