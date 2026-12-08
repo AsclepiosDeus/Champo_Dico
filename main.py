@@ -3,6 +3,9 @@
 # License: MIT
 # Copyright © 2026 Anthime Boidin
 
+import random as random
+
+
 bibliotheque: dict[str, list[str]] = {
     "GTA Non-Stop-Pop FM": [
         "Scandalous (Stargate Radio Mix)",
@@ -226,6 +229,44 @@ def playlist_max(biblio: dict[str, list[str]]) -> str:
                 nombre_playlist_maximale = compteur_titre
 
     return nom_playlist_maximale
+
+
+def generer_mix(biblio: dict[str, list[str]], nb_titre: int) -> list[str]:
+    """Renvoie une liste contenant un nombre donné de morceaux.
+
+    Crée et renvoie une nouvelle liste contenant nb_titres choisis au hasard
+    parmi toutes les musiques de la bibliothèque.
+
+    Args:
+        biblio: La bibliothéque dans laquelle toutes les musiques sont stockées.
+        nb_titre: Le nombre de titres voulus dans la nouvelle playlist.
+
+    Returns:
+        Une liste contenants les titres choisis aléatoirements.
+
+    Raises:
+        ValueError: Si il n'y à pas suffisament de titres pour créer la
+        playlist.
+    """
+
+    if nombre_total_titre(biblio) < nb_titre:
+        raise ValueError(
+                "Il n'y à pas suffisaments de titres dans la bibliothèque."
+                )
+
+    morceaux: list[str] = list()
+    playlist_aleatoire: list[str] = list()
+
+    for playlist_name, playlist_data in biblio.items():
+        for titre in playlist_data:
+            if titre not in morceaux: morceaux.append(titre)
+
+    for _ in range(nb_titre):
+        random_number: int = random.randint(0, len(morceaux)-1)
+        playlist_aleatoire.append(morceaux[random_number])
+        morceaux.pop(random_number)
+
+    return playlist_aleatoire
 
 
 def main():
