@@ -6,8 +6,6 @@
 import random
 
 
-
-
 def creer_playlist(biblio: dict[str, list[str]], nom_playlist: str) -> None:
     """Crée une nouvelle playlist.
 
