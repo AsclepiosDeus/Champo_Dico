@@ -198,6 +198,36 @@ def nombre_total_titre(biblio: dict[str, list[str]]) -> int:
     return total_titre
 
 
+def playlist_max(biblio: dict[str, list[str]]) -> str:
+    """Renvoie le nom de la playlist contenants le plus de morceaux.
+
+    Renvoie le nom de la playlist contenant le plus grand nombre de morceaux. Il
+    n'est pas autorisé d’utiliser la fonction max() préenregistrée en Python.
+
+    Args:
+        biblio: La bibliothèque dans laquelle toutes les musiques sont
+          stockées.
+
+    Returns:
+        Le nom de la playlist ayant le plus de morceaux.
+    """
+    compteur_titre: int = 0
+    nom_playlist_maximale: str = str()
+    nombre_playlist_maximale: int = 0
+
+    for playlist_name, playlist_data in biblio.items():
+        compteur_titre = 0
+
+        for titre in playlist_data:
+            compteur_titre += 1
+
+            if compteur_titre > nombre_playlist_maximale:
+                nom_playlist_maximale = playlist_name
+                nombre_playlist_maximale = compteur_titre
+
+    return nom_playlist_maximale
+
+
 def main():
     pass
 
