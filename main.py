@@ -144,7 +144,7 @@ def nombre_total_titres(biblio: dict[str, list[str]]) -> int:
     titres_scanne: list[str] = list()
     total_titres: int = 0
 
-    for nom_playlist, titres in biblio.values():
+    for nom_playlist, titres in biblio.items():
         for titre in titres:
             if titre not in titres_scanne:
                 total_titres += 1
@@ -205,7 +205,7 @@ def generer_mix(biblio: dict[str, list[str]], nb_titres: int) -> list[str]:
     morceaux: list[str] = list()
     playlist_aleatoire: list[str] = list()
 
-    for nom_playlist, titres in biblio.values():
+    for nom_playlist, titres in biblio.items():
         for titre in titres:
             if titre not in morceaux:
                 morceaux.append(titre)
@@ -219,6 +219,9 @@ def generer_mix(biblio: dict[str, list[str]], nb_titres: int) -> list[str]:
 
 
 def main():
+    # Dictionnaire définit ici selont les régles du pyguide, se réferrer à :
+    # https://google.github.io/styleguide/pyguide.html
+
     bibliotheque: dict[str, list[str]] = {
         "GTA Non-Stop-Pop FM": [
             "Scandalous (Stargate Radio Mix)",
@@ -265,6 +268,83 @@ def main():
             "One Right Now",
         ],
     }
+    
+    # TODO: Subdivision en fonctions
+    # Méchanisme principal mis ici car le "programme principal" est la fonction
+    # main() et qu'il est demandé d'écrire dedans. -> Déplacement si possible
+    #   dans une fonction.
+
+    # 1. Menu
+
+    print("=== MENU APPLICATION MUSIQUE ===")
+    print("1. Afficher toute la bibliothèque")
+    print("2. Créer une nouvelle playlist")
+    print("3. Ajouter une musique à une playlist")
+    print("4. Supprimer une musique d'une playlist")
+    print("5. Rechercher une musique")
+    print("6. Afficher les statistiques")
+    print("7. Générer un mix aléatoire")
+
+    print()
+
+    # 2. Choix
+
+    # TODO: Néssecite de l'error handeling dans touts les inputs et une boucle
+    #         pour while le menu (si autorisé)
+
+    choix_utilisateur: int = int(input("Choix :: "))
+
+    if choix_utilisateur == 1:
+        print()
+        afficher_bibliotheque(bibliotheque)
+
+    elif choix_utilisateur == 2:
+        print()
+        creer_playlist(bibliotheque, str(input("Nom de la playlist :: ")))
+
+    elif choix_utilisateur == 3:
+        print()
+        ajouter_musique( # TODO: Néssecite de l'error handeling, voir docstring. 
+            bibliotheque,
+            str(input("Nom de la playlist :: ")),
+            str(input("Titre du morceau :: ")),
+        )
+
+    elif choix_utilisateur == 4:
+        print()
+        supprimer_musique(
+            bibliotheque,
+            str(input("Nom de la playlist :: ")),
+            str(input("Titre du morceau :: ")),
+        )
+
+    elif choix_utilisateur == 5:
+        print()
+        resultats: list[str] = rechercher_musique(
+                                   bibliotheque,
+                                   str(input("Titre du morceau :: "))
+                               )
+        
+        for resultat in resultats:
+            print(f" - {resultat}")
+
+    elif choix_utilisateur == 6:
+        print()
+        print(
+            f"Il y a {nombre_total_titres(bibliotheque)} titres différents dans"
+            f" la bibliothèque, {len(bibliotheque.keys())} playlist et la "
+            f"playlist avec le plus de titres est {playlist_max(bibliotheque)}."
+        )
+
+    elif choix_utilisateur == 7:
+        longeur_playlist: int = int(input("Nombre de titres :: "))
+        playlist: list[str] = generer_mix( bibliotheque, longeur_playlist )
+        # TODO: Néssecite de l'error handeling, voir docstring. 
+
+        print()
+        print(f"Mix Aléatoire : ({longeur_playlist} titres)")
+        for titre in playlist:
+            print(f"  - {titre}")
 
 
 if __name__ == "__main__":
